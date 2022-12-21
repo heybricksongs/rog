@@ -1,13 +1,13 @@
 {
   "name": "Discord-js-v14-template-for-glitch",
   "version": "14",
-  "description": "It is Discord.js v14 template.",
+  "description": "It is template of Discord.js v14.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "discord.js": "^14.6.0"
+    "discord.js": "^14.7.0"
   },
   "engines": {
     "node": "16.x"
