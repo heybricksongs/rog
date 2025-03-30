@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const {Client, Collection,GatewayIntentBits,ActivityType} = require("discord.js");
 const client = new Client({
   intents: [
