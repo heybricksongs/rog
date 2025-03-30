@@ -16,12 +16,11 @@ const client = new Client({
 });
 
 client.on("ready", () => {
-  console.log("Bot準備完了！");
+  console.log("Bot準備完了");
   client.user.setActivity({ name: "Paradigm:Reboot", type: ActivityType.Playing });
 });
 
 //準備
-console.log("コマンド更新");
 const loadCommands = require('./command-regist.js');
 loadCommands();
 console.log("コマンド更新完了");
@@ -43,20 +42,26 @@ client.on("messageCreate", message =>{
   }
 })
 
-const handlers = new Map();
-
-const handlersPath = path.join(process.cwd(), "handlers");
-const handlerFiles = fs.readdirSync(handlersPath).filter((file) => file.endsWith(".js"));
-
-for (const file of handlerFiles) {
-  const filePath = path.join(handlersPath, file);
-  import(filePath).then((module) => {
-    handlers.set(file.slice(0, -4), module);
-  });
-}
-
 client.on("interactionCreate", async (interaction) => {
-  await handlers.get("interactionCreate").default(interaction);
+  // スラッシュコマンドの場合に処理を実行
+console.log("コマンド呼び出し");
+  if (!interaction.isChatInputCommand()) return;
+
+  const command = client.commands.get(interaction.commandName);
+
+  if (!command) {
+    return interaction.reply("このコマンドは存在しません。");
+  }
+
+  try {
+    await command.execute(interaction);
+  } catch (error) {
+    console.error(error);
+    await interaction.reply({
+      content: "コマンドの実行中にエラーが発生しました。",
+      ephemeral: true,
+    });
+  }
 });
 
 
