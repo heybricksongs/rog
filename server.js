@@ -16,9 +16,9 @@ http
           return;
         }
         var dataObject = querystring.parse(data);
-        console.log("post:" + dataObject.type);
+        
         if (dataObject.type == "wake") {
-          console.log("Woke up in post");
+          console.log("post:" + dataObject.type);
           res.end();
           return;
         }
