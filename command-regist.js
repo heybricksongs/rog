@@ -1,22 +1,22 @@
 const fs = require("fs");
 const path = require("path");
 const { REST, Routes } = require("discord.js");
-
+console.log("コマンド更新0");
 const commands = [];
 const foldersPath = path.join(process.cwd(), "commands");
-const commandFolders = fs.readdirSync(foldersPath);
+const commandFiles = fs
+  .readdirSync(foldersPath)
+  .filter((file) => file.endsWith(".js"));  // サブフォルダは無視して.jsファイルのみ対象
+  console.log("コマンド更新1");
 module.exports = async () => {
-  for (const folder of commandFolders) {
-    const commandsPath = path.join(foldersPath, folder);
-    const commandFiles = fs
-      .readdirSync(commandsPath)
-      .filter((file) => file.endsWith(".js"));
-    for (const file of commandFiles) {
-      const filePath = path.join(commandsPath, file);
-      const module = require(filePath);
-      commands.push(module.data.toJSON());
-    }
+  console.log("コマンド更新1.5");
+  for (const file of commandFiles) {
+    console.log("コマンド更新2");
+    const filePath = path.join(foldersPath, file);
+    const module = require(filePath);
+    commands.push(module.data.toJSON());
   }
+  
   console.log("コマンド更新${commands.length}つ");
 
   const rest = new REST().setToken(process.env.DISCORD_BOT_TOKEN);
