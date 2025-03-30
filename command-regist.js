@@ -5,7 +5,6 @@ const { REST, Routes } = require("discord.js");
 const commands = [];
 const foldersPath = path.join(process.cwd(), "commands");
 const commandFolders = fs.readdirSync(foldersPath);
-
 module.exports = async () => {
   for (const folder of commandFolders) {
     const commandsPath = path.join(foldersPath, folder);
@@ -18,12 +17,13 @@ module.exports = async () => {
       commands.push(module.data.toJSON());
     }
   }
+  console.log("コマンド更新${commands.length}つ");
 
   const rest = new REST().setToken(process.env.DISCORD_BOT_TOKEN);
 
   try {
     console.log(
-      `[INIT] ${commands.length}つのスラッシュコマンドを更新します。`
+      `[INIT]${commands.length}つのスラッシュコマンドを更新します。`
     );
 
     const data = await rest.put(

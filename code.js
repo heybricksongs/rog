@@ -22,7 +22,7 @@ client.on("ready", () => {
 
 //準備
 console.log("コマンド更新");
-require("./command-regist.js");
+require("./command-regist.js")
 console.log("コマンド更新完了");
 //コマンド更新
 
