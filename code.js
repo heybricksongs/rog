@@ -1,6 +1,11 @@
 const fs = require("fs");
 const path = require("path");
-const {Client, Collection,GatewayIntentBits,ActivityType} = require("discord.js");
+const {REST, Routes,Client, Collection,GatewayIntentBits,ActivityType} = require("discord.js");
+const clientId = "1354702943080812685";
+const guildId = "1121016664130080894";
+const token = './api-key.json';
+       
+       
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -17,17 +22,31 @@ client.on("ready", () => {
 
 //準備
 
-client.commands = new Collection();
-
-const commandsPath = path.join(process.cwd(), "commands");
-const commandFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith(".js"));
+const commands = [];
+const commandFiles = fs.readdirSync('./commands').filter(file => file.endsWith('.js'));
 
 for (const file of commandFiles) {
-  const filePath = path.join(commandsPath, file);
-  import(filePath).then((module) => {
-    client.commands.set(module.data.name, module);
-  });
+	const command = require(`./commands/${file}`);
+	commands.push(command.data.toJSON());
 }
+
+const rest = new REST({ version: '10' }).setToken(token);
+
+(async () => {
+	try {
+		console.log(`${commands.length} 個のアプリケーションコマンドを登録します。`);
+
+		const data = await rest.put(
+			Routes.applicationGuildCommands(clientId, guildId),
+			{ body: commands },
+		);
+
+		console.log(`${data.length} 個のアプリケーションコマンドを登録しました。`);
+	} catch (error) {
+		console.error(error);
+	}
+})();
+
 
 //コマンドフォルダ
 
