@@ -43,7 +43,6 @@ client.on("messageCreate", message =>{
   }
 })
 
-require('commands/ping.js');
 
 //ここまで
 
