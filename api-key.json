@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "resonant-prism-445600-q0",
+  "private_key_id": "f22e08694cc6cdfef2de180f7868be2075f9a666",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC5fxIkeTyuvQeB\nYhGS+1UeJcEWPhNkDjtGmjlbUT4GPZnf3kfnhxepRtia/7FrZDXPCtw2rvNK1xPC\noPh2RyE2/tuk9GRn7pfnk2tbBlNu9CEGRue5CH2Y1+pyXo8RJnBSNOoRWbhAsrFs\noYhcCCGrZKzTTjEyG8q0593SCiz+azF8EKi/M5BKKNZvf+u/UDp5WNJmUKEboAbi\n7bFzwjumdBWvGNLrWCio/BOHpn4MAQ7yhMur4qo+K6mOp2VPBDAgMDTbvREX/L+s\nlmXH6P3SKNZtxSIp+qed6El9+6bkplcENWNWj9kI0SsKURF9MMu67AzJ9nzLxUlb\naWNWQTFBAgMBAAECggEAVSfWplPZ3cX9mhHxS26CBtMCLznUIQy/fYvzZM6JEMha\nyYD7tXg5DobtjUpwooJgiWnM6nWqTuMpuSG4rmO9Bcg+AR4IsgXASplMoX7n8nm0\nZ3NJkZIqRm5ovJRYTWE+Ex8jjU+I3HqsJNiLBuTcwBf5lw/AWeaUSjRfirsNKMY4\njduatwcjzHACqti2PZsDYtXWaqfx4gxZVqu4QdB3fnKUAi1wEYX7PboAYoKrZtmu\nHenmZJ0NYq+fO4iSz/Z1VxM3cAoiYD+6Xy5MfjCwNnKeFzdoE0+DvQdh9bVBhrwp\nc8h21SHPd4xhopHxjjo51Io3NL653yPx2b4gPBkumQKBgQDmiZqWNvWkFsICP1Zu\nzCy+YY/hrPSuBE7mz76lbamTko/x/OmNQIJIq4IF3t3SVCFSqs2aYw8zz+rFnNuy\nCPpWjZhCCFb+nEIUY4z7VX7dLo4V8PcB5r9O/lqYjZX6vNOQ4tP6Q7d3eWOtdYh7\n6ZGXF/u/R/wVhiHC7eJKoYcZdwKBgQDN+/BXS8ussZLprKc0+nrLiJ6+CmUvieV1\nV8YbWAgAfq2CFnnKlfiaGaXW5DOLN9szUty23tfnf+0uHZn0PkjWySGRWoqWy0lx\nnvisSPLuSl9n7YkxTvXr23sdwlYf6UkHlOYK5mxP/HrFfZvX3B6z/eYceJW4ahe2\n+4Zu2Tw5BwKBgGQl5ufWnENaN5GuXifnvpA95blN30UxTe1q1hEbYI1hH/MpwXPB\nUFetWeCe/pH+RjOZS5QD8Hi7m+uYxr/Csq2i+T/GS7RzwSkGThpo+6GuNb9GXKeQ\nzA7O5CBdcYfpO6c3Qor3m93k9+5EnrPltX+DxbNE3Dele0ko+iMdpIjlAoGBAJk4\n5WkqWpFVbgEgiyifgiRQtjSLKwWXv/Xvms/QRfOIR6zS5znJISoQFgqpqaXPoOCm\nrMPjNBtiT53UKydCBZCwAKZNAXZ2NWWtaTFO+lZDQIDgcwMYx1nw474ZR1Nphwd6\nvTwydzNwjirF6t1BQh2FqlxXXpfVY1qb8z4VnfSVAoGBAJ3wMfVO5ak7GgGAXP0V\nAzLDbRY5jKtASSMev7EAJQCX3q/0dgWcsrcQPPwU5dNJlSrEmfpt+1ogU3ckQjJx\nQ1pPo3Z2fAQK/fRQZL2W+J9WJ1/duLmWP6Qzoi0e+FomCjGZ4SJJ0jT8tOxkR2ZT\nMTOv3F2Exbq1GgthVS8Sit87\n-----END PRIVATE KEY-----\n",
+  "client_email": "discord-operation-system@resonant-prism-445600-q0.iam.gserviceaccount.com",
+  "client_id": "104322366276084532328",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/discord-operation-system%40resonant-prism-445600-q0.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

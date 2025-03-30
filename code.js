@@ -11,6 +11,14 @@ client.on("ready", () => {
   console.log("Bot準備完了！");
 });
 
+const { GoogleSpreadsheet } = require('google-spreadsheet');
+// APIキーを読み込む
+const API_KEY_JSON = './api-key.json';
+const CREDS = require(API_KEY_JSON);
+// 読み書きしたいスプシのIDを「xxxxx」に書く
+const doc = new GoogleSpreadsheet('17cZ63khqX81K0bQ98qSJpwWH_0aTgy5hzjrvp-CRemM');
+
+
 //ここから
 
 client.on("messageCreate", message =>{
