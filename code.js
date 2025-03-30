@@ -43,6 +43,23 @@ client.on("messageCreate", message =>{
   }
 })
 
+const handlers = new Map();
+
+const handlersPath = path.join(process.cwd(), "handlers");
+const handlerFiles = fs.readdirSync(handlersPath).filter((file) => file.endsWith(".js"));
+
+for (const file of handlerFiles) {
+  const filePath = path.join(handlersPath, file);
+  import(filePath).then((module) => {
+    handlers.set(file.slice(0, -4), module);
+  });
+}
+
+client.on("interactionCreate", async (interaction) => {
+  await handlers.get("interactionCreate").default(interaction);
+});
+
+
 
 //ここまで
 
