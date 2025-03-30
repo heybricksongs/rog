@@ -7,6 +7,7 @@ const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent
   ]
+  
 });
 
 client.on("ready", () => {
@@ -18,19 +19,14 @@ client.on("ready", () => {
 
 client.commands = new Collection();
 
-const categoryFoldersPath = path.join(process.cwd(), "commands");
-const commandFolders = fs.readdirSync(categoryFoldersPath);
+const commandsPath = path.join(process.cwd(), "commands");
+const commandFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith(".js"));
 
-for (const folder of commandFolders) {
-  const commandsPath = path.join(categoryFoldersPath, folder);
-  const commandFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith(".js"));
-  
-  for (const file of commandFiles) {
-    const filePath = path.join(commandsPath, file);
-    import(filePath).then((module) => {
-      client.commands.set(module.data.name, module);
-    });
-  }
+for (const file of commandFiles) {
+  const filePath = path.join(commandsPath, file);
+  import(filePath).then((module) => {
+    client.commands.set(module.data.name, module);
+  });
 }
 
 //コマンドフォルダ
