@@ -14,7 +14,7 @@ module.exports = async () => {
     console.log("コマンド更新2");
     const filePath = path.join(foldersPath, file);
     const module = require(filePath);
-    commands.push(module.data.toJSON());
+    commands.push(module.data);
   }
   
   console.log("コマンド更新${commands.length}つ");

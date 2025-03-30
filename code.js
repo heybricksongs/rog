@@ -22,7 +22,8 @@ client.on("ready", () => {
 
 //準備
 console.log("コマンド更新");
-require("./command-regist.js")
+const loadCommands = require('./command-regist.js');
+loadCommands();
 console.log("コマンド更新完了");
 //コマンド更新
 
