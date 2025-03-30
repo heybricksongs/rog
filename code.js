@@ -15,10 +15,7 @@ const client = new Client({
   
 });
 
-client.on("ready", () => {
-  console.log("Bot準備完了");
-  client.user.setActivity({ name: "Paradigm:Reboot", type: ActivityType.Playing });
-});
+
 
 //準備
 const loadCommands = require('./command-regist.js');
@@ -64,6 +61,10 @@ console.log("コマンド呼び出し");
   }
 });
 
+client.on("ready", () => {
+  console.log("Bot準備完了");
+  client.user.setActivity({ name: "Paradigm:Reboot", type: ActivityType.Playing });
+});
 
 
 //ここまで
