@@ -6,7 +6,12 @@ module.exports = {
     .setDescription("表を作成"),
 
   async execute(interaction) {
-    const arr = ["SSR 金のじゃがいも", "SR 銀のじゃがいも", "R 銅のじゃがいも", "N ただのじゃがいも"];
+    const arr = [
+      "SSR 金のじゃがいも",
+      "SR 銀のじゃがいも",
+      "R 銅のじゃがいも",
+      "N ただのじゃがいも",
+    ];
     const weight = [2, 4, 8, 16];
     let result = "";
 
@@ -23,5 +28,5 @@ module.exports = {
     }
 
     await interaction.reply(`${result} が当選しました！`);
-  }
+  },
 };
