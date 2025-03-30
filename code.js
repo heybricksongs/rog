@@ -1,4 +1,4 @@
-const {Client, GatewayIntentBits} = require("discord.js");
+const {Client, GatewayIntentBits,ActivityType} = require("discord.js");
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -9,6 +9,7 @@ const client = new Client({
 
 client.on("ready", () => {
   console.log("Bot準備完了！");
+  client.user.setActivity({ name: "Paradigm:Reboot", type: ActivityType.Playing });
 });
 
 const { GoogleSpreadsheet } = require('google-spreadsheet');
