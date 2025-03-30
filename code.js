@@ -43,6 +43,8 @@ client.on("messageCreate", message =>{
   }
 })
 
+require('commands/ping.js');
+
 //ここまで
 
 client.login(process.env.DISCORD_BOT_TOKEN);
