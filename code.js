@@ -12,12 +12,6 @@ const {
 const clientId = "1354702943080812685";
 const guildId = "1121016664130080894";
 const token = "./api-key.json";
-const { GoogleSpreadsheet } = require("google-spreadsheet");
-const API_KEY_JSON = "./api-key.json";
-const CREDS = require(API_KEY_JSON);
-const doc = new GoogleSpreadsheet(
-  "17cZ63khqX81K0bQ98qSJpwWH_0aTgy5hzjrvp-CRemM"
-);
 
 const client = new Client({
   intents: [
@@ -55,14 +49,14 @@ client.on("interactionCreate", async (interaction) => {
   console.log("コマンド呼び出し");
   if (!interaction.isChatInputCommand()) return;
 
-  const command = client.commands.get(interaction.commandName);
+  const command = interaction.client.commands.get(interaction.commandName);
 
   if (!command) {
     return interaction.reply("このコマンドは存在しません。");
   }
-console.log("Command found:", command);
+console.log("Command found:", interaction.commandName);
   try {
-    await command.execute(interaction);
+    await command.default.execute(interaction);
   } catch (error) {
     console.error(error);
     await interaction.reply({

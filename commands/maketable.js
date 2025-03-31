@@ -1,9 +1,17 @@
 const { SlashCommandBuilder } = require("discord.js");
+const { GoogleSpreadsheet } = require("google-spreadsheet");
+const API_KEY_JSON = "./api-key.json";
+const CREDS = require(API_KEY_JSON);
+const doc = new GoogleSpreadsheet(
+  "17cZ63khqX81K0bQ98qSJpwWH_0aTgy5hzjrvp-CRemM"
+);
 
 module.exports = {
   data: new SlashCommandBuilder()
     .setName("maketable")
     .setDescription("表を作成"),
+  
+  
 
   async execute(interaction) {
     const arr = [
