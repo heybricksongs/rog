@@ -60,7 +60,7 @@ client.on("interactionCreate", async (interaction) => {
   if (!command) {
     return interaction.reply("このコマンドは存在しません。");
   }
-
+console.log("Command found:", command);
   try {
     await command.execute(interaction);
   } catch (error) {
