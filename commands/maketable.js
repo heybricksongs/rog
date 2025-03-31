@@ -34,12 +34,10 @@ module.exports = {
         const cellValueA6 = rows[5]._rawData[0]; // A6セルの値
         
         const channel = interaction.channel;
-        await channel.send(`
-        \`\`\`
-        A5: ${cellValueA5}
-        A6: ${cellValueA6}
-        \`\`\`
-                          `);
+        await channel.send(`\`\`\`
+A5: ${cellValueA5}
+A6: ${cellValueA6}
+\`\`\``);
       } else {
         await interaction.channel.send("データが見つかりませんでした。");
       }
