@@ -21,30 +21,71 @@ module.exports = {
       // スプレッドシートの認証と読み込み
       await doc.useServiceAccountAuth(CREDS);
       await doc.loadInfo();
-      
-      // シート名を指定
-      const sheet = doc.sheetsByTitle['main'];
-      
-      // シートのすべての行を取得
-      const rows = await sheet.getRows();
 
-      // A5セルとA6セルの値を取得（5行目と6行目 -> インデックスは4, 5）
-      if (rows.length >= 6) {
-        const cellValueA5 = rows[4]._rawData[0]; // A5セルの値
-        const cellValueA6 = rows[5]._rawData[0]; // A6セルの値
-        
-        const channel = interaction.channel;
-        await channel.send(`\`\`\`
-A5: ${cellValueA5}
-A6: ${cellValueA6}
-\`\`\``);
-      } else {
-        await interaction.channel.send("データが見つかりませんでした。");
+      const rowIndex = parseInt(interaction.options.getString('number'), 10);
+      if (isNaN(rowIndex) || rowIndex < 1) {
+        await interaction.reply("無効な行番号です。正しい数値を入力してください。");
+        return;
       }
-      
+
+      // "main" シートのデータ取得
+      const mainSheet = doc.sheetsByTitle['main'];
+      const mainRows = await mainSheet.getRows();
+
+      if (rowIndex > mainRows.length) {
+        await interaction.reply("指定された行が存在しません。");
+        return;
+      }
+
+      // V列（22番目）の値を取得
+      const targetValue = mainRows[rowIndex - 1]._rawData[21]; 
+      if (!targetValue) {
+        await interaction.reply("指定された行のV列にデータがありません。");
+        return;
+      }
+
+      // "information" シートのデータ取得
+      const infoSheet = doc.sheetsByTitle['information'];
+      const infoRows = await infoSheet.getRows();
+
+      let matchedValue = null;
+      for (const row of infoRows) {
+        if (row._rawData[0] === targetValue) {
+          matchedValue = row._rawData[1]; // 右のセルの値
+          break;
+        }
+      }
+
+      if (!matchedValue) {
+        await interaction.reply("informationシートに対応するデータが見つかりませんでした。");
+        return;
+      }
+
+      // S列（19番目）のデータ取得
+      const sColumnValue = mainRows[rowIndex - 1]._rawData[18];
+
+      let result;
+      if (!sColumnValue) {
+        if ( ( mainRows[rowIndex - 1]._rawData[9] == mainRows[rowIndex - 1]._rawData[13] ) && ( mainRows[rowIndex - 1]._rawData[13] == mainRows[rowIndex - 1]._rawData[17] ) )
+        // S列が空白。通常送信
+          {//ALL
+        result = matchedValue;
+await channnel.send(`\`\`\`
+A5: ${}
+A6: ${}
+\`\`\``);
+          }else{
+            
+          }//各表示
+      } else {//CTC送信
+
+        result = (jValue === rValue) ? jValue : nValue;
+      }
+
+
     } catch (error) {
-      console.error('Error reading spreadsheet:', error);
-      await interaction.channel.send('スプレッドシートの読み込みに失敗しました。');
+      console.error('Error processing spreadsheet:', error);
+      await interaction.reply('スプレッドシートの処理中にエラーが発生しました。');
     }
   },
 };
