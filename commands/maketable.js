@@ -1,6 +1,6 @@
 const { SlashCommandBuilder } = require("discord.js");
 const { GoogleSpreadsheet } = require("google-spreadsheet");
-const API_KEY_JSON = "./api-key.json";
+const API_KEY_JSON = "/app/api-key.json";
 const CREDS = require(API_KEY_JSON);
 const doc = new GoogleSpreadsheet(
   "17cZ63khqX81K0bQ98qSJpwWH_0aTgy5hzjrvp-CRemM"
@@ -20,7 +20,7 @@ module.exports = {
     await doc.useServiceAccountAuth(CREDS);
     await doc.loadInfo();
     // シート名を配列に指定
-    const sheet = doc.sheetsByTitle['シート1'];
+    const sheet = doc.sheetsByTitle['main'];
     
 
   } catch (error) {
