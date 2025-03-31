@@ -22,7 +22,7 @@ module.exports = {
       await doc.useServiceAccountAuth(CREDS);
       await doc.loadInfo();
 
-      const rowIndex = parseInt(interaction.options.getString('number'), 10);
+      const rowIndex = parseInt(interaction.options.getString('number'), 10) - 1;
       if (isNaN(rowIndex) || rowIndex < 1) {
         await interaction.reply("無効な行番号です。正しい数値を入力してください。");
         return;
@@ -71,63 +71,65 @@ module.exports = {
         if ( ( mainRows[rowIndex - 1]._rawData[9] == mainRows[rowIndex - 1]._rawData[13] ) && ( mainRows[rowIndex - 1]._rawData[13] == mainRows[rowIndex - 1]._rawData[17] ) )
         // S列が空白。通常送信
           {//ALL
-            console.log();
-await interaction.send(`\`\`\`
+            console.log("ALL作成開始");
+await interaction.reply(`\`\`\`
 |CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}};|
+|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}|
 |>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
-|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}};|~Illust|${mainRows[rowIndex - 1]._rawData[4]}};|
-|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}};|>|&attachref(,,250x250);|
+|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
+|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
 |>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}};''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}};''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}};''};|>|~|
-|~Chart&br;Designer|BGCOLOR(silver):&color(white){''[ALL]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}};|>|~|
-|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}};|>|~|
+|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|>|~|
+|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|>|~|
+|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|>|~|
+|~Chart&br;Designer|BGCOLOR(silver):&color(white){''[ALL]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
+|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
 |>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}};|>|~|
+|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
 |>|~解禁方法|>|>|${SAMPLE}|>|~|
 \`\`\``);
           }else{
-await interaction.send(`\`\`\`
+            console.log("各作成開始");
+await interaction.reply(`\`\`\`
 |CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}};|
+|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}|
 |>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
-|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}};|~Illust|${mainRows[rowIndex - 1]._rawData[4]}};|
-|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}};|>|&attachref(,,250x250);|
+|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
+|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
 |>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}};''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}};''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}};''};|>|~|
-|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}};|>|~|
-|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|${mainRows[rowIndex - 1]._rawData[13]}};|>|~|
-|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|${mainRows[rowIndex - 1]._rawData[17]}};|>|~|
-|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}};|>|~|
+|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|>|~|
+|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|>|~|
+|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|>|~|
+|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
+|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|${mainRows[rowIndex - 1]._rawData[13]}|>|~|
+|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|${mainRows[rowIndex - 1]._rawData[17]}|>|~|
+|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
 |>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}};|>|~|
+|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
 |>|~解禁方法|>|>|${SAMPLE}|>|~|
 \`\`\``);
             
           }//各表示
       } else {//CTC送信
-await interaction.send(`\`\`\`
+        console.log("CTC作成開始");
+await interaction.reply(`\`\`\`
 |CENTER:60|CENTER:40|CENTER:52.5|CENTER:52.5|CENTER:52.5|CENTER:52.5|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}};|
-|>|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};};|
-|>|~Composer|>|>|>|${mainRows[rowIndex - 1]._rawData[1]}};|~Illust|${mainRows[rowIndex - 1]._rawData[4]}};|
-|>|~BPM|>|>|>|${mainRows[rowIndex - 1]._rawData[3]}};|>|&attachref(,,250x250);|
+|>|~Genre|>|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}|
+|>|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
+|>|~Composer|>|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
+|>|~BPM|>|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
 |>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|BGCOLOR(silver):&color(white){''[CTC]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}};''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[18]}};''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}};''};|&color(silver){''-''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}};''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[19]}};''};|>|~|
-|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[9]}};|>|~|
-|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[13]}};|>|~|
-|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[17]}};|>|~|
-|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[20]}};|>|~|
-|>|~Length|>|>|>|${mainRows[rowIndex - 1]._rawData[5]}};|>|~|
+|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[18]}''};|>|~|
+|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|&color(silver){''-''};|>|~|
+|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[19]}''};|>|~|
+|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
+|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[13]}|>|~|
+|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[17]}|>|~|
+|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[20]}|>|~|
+|>|~Length|>|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
 |>|~Song Pack|>|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|>|${mainRows[rowIndex - 1]._rawData[22]}};|>|~|
-|>|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|${mainRows[rowIndex - 1]._rawData[22]}};|>|~|
+|>|~UpdateVersion|>|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
+|>|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
 |>|~解禁方法|>|>|>|>|>|${SAMPLE}|
 \`\`\``);
       }
