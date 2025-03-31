@@ -14,27 +14,17 @@ module.exports = {
   
 
   async execute(interaction) {
-    const arr = [
-      "SSR 金のじゃがいも",
-      "SR 銀のじゃがいも",
-      "R 銅のじゃがいも",
-      "N ただのじゃがいも",
-    ];
-    const weight = [2, 4, 8, 16];
-    let result = "";
+ try {
+    // スプシ読み込み
+    // useServiceAccountAuthはv4.1.1だと使えなかったのでv3.3.0にダウングレードしました
+    await doc.useServiceAccountAuth(CREDS);
+    await doc.loadInfo();
+    // シート名を配列に指定
+    const sheet = doc.sheetsByTitle['シート1'];
+    
 
-    let totalWeight = weight.reduce((sum, w) => sum + w, 0);
-    let random = Math.floor(Math.random() * totalWeight);
-
-    for (let i = 0; i < weight.length; i++) {
-      if (random < weight[i]) {
-        result = arr[i];
-        break;
-      } else {
-        random -= weight[i];
-      }
-    }
-
-    await interaction.reply(`${result} が当選しました！`);
+  } catch (error) {
+    console.error('Error recording message:', error);
+  }
   },
 };
