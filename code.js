@@ -75,12 +75,6 @@ console.log("コマンド更新完了");
 
 //ここからclient.on
 
-client.on("messageCreate", (message) => {
-  if (message.content === "hello.") {
-    message.channel.send(`hello! ${message.author}`);
-  }
-});
-
 client.on("ready", () => {
   console.log("Bot準備完了");
   client.user.setActivity({
