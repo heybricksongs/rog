@@ -10,34 +10,43 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("maketable")
     .setDescription("表を作成")
- 　  .addStringOption(option => option
+    .addStringOption(option => option
       .setName('number')
       .setDescription('出力させたい曲の行番号を指定')
       .setRequired(true)
-  ),
+    ),
 
   async execute(interaction) {
- try {
-     // スプレッドシートの認証と読み込み
+    try {
+      // スプレッドシートの認証と読み込み
       await doc.useServiceAccountAuth(CREDS);
       await doc.loadInfo();
       
       // シート名を指定
       const sheet = doc.sheetsByTitle['main'];
       
-      // A1セルの値を取得
-      const cell = await sheet.getCell(0, 0); // A1セルを直接取得
-      const cellValue = cell.value;
-   
-      // 取得したデータを送信
-      await interaction.reply(`A1セルの内容: ${cellValue}`);
-   
-   
-    
+      // シートのすべての行を取得
+      const rows = await sheet.getRows();
 
-  } catch (error) {
-          console.error('Error reading spreadsheet:', error);
-      await interaction.reply('スプレッドシートの読み込みに失敗しました。');
-  }
+      // A5セルとA6セルの値を取得（5行目と6行目 -> インデックスは4, 5）
+      if (rows.length >= 6) {
+        const cellValueA5 = rows[4]._rawData[0]; // A5セルの値
+        const cellValueA6 = rows[5]._rawData[0]; // A6セルの値
+        
+        const channel = interaction.channel;
+        await channel.send(`
+        \`\`\`
+        A5: ${cellValueA5}
+        A6: ${cellValueA6}
+        \`\`\`
+                          `);
+      } else {
+        await interaction.channel.send("データが見つかりませんでした。");
+      }
+      
+    } catch (error) {
+      console.error('Error reading spreadsheet:', error);
+      await interaction.channel.send('スプレッドシートの読み込みに失敗しました。');
+    }
   },
 };
