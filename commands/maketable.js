@@ -48,15 +48,17 @@ module.exports = {
       const infoSheet = doc.sheetsByTitle['information'];
       const infoRows = await infoSheet.getRows();
 
-      let matchedValue = null;
+      let SONGPACK = null;
+      let SAMPLE = null;
       for (const row of infoRows) {
         if (row._rawData[0] === targetValue) {
-          matchedValue = row._rawData[1]; // 右のセルの値
+          SONGPACK = row._rawData[1]; // 右のセルの値
+          SONGPACK = row._rawData[2];
           break;
         }
       }
 
-      if (!matchedValue) {
+      if (!SONGPACK) {
         await interaction.reply("informationシートに対応するデータが見つかりませんでした。");
         return;
       }
@@ -69,17 +71,27 @@ module.exports = {
         if ( ( mainRows[rowIndex - 1]._rawData[9] == mainRows[rowIndex - 1]._rawData[13] ) && ( mainRows[rowIndex - 1]._rawData[13] == mainRows[rowIndex - 1]._rawData[17] ) )
         // S列が空白。通常送信
           {//ALL
-        result = matchedValue;
-await channnel.send(`\`\`\`
-A5: ${}
-A6: ${}
+await interaction.send(`\`\`\`
+|CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
+|>|~Genre|>|>|>|>|DIGITAL ROCK|
+|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
+|>|~Composer|>|>|Supa7onyz|~Illust|人間蛋|
+|>|~BPM|>|>|125|>|&attachref(./Awaken_In_Ruins_jacket.webp,nolink,250x250);|
+|>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
+|>|~Level|&color(#40cafd){''1''};|&color(#ff6b6c){''6''};|&color(#e988ff){''10''};|>|~|
+|>|~Chart Constant|&color(#40cafd){''1.0''};|&color(#ff6b6c){''6.0''};|&color(#e988ff){''10.5''};|>|~|
+|>|~Notes|&color(#40cafd){''279''};|&color(#ff6b6c){''362''};|&color(#e988ff){''592''};|>|~|
+|~Chart&br;Designer|BGCOLOR(silver):&color(white){''[ALL]''};|>|>|AxEradaS|>|~|
+|>|~Length|>|>|2:16|>|~|
+|>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
+|>|~UpdateVersion|>|>|ver.1.0(2022/12/8)|>|~|
+|>|~解禁方法|>|>|${SAMPLE}|>|~|
 \`\`\``);
           }else{
             
           }//各表示
       } else {//CTC送信
 
-        result = (jValue === rValue) ? jValue : nValue;
       }
 
 
