@@ -30,54 +30,24 @@ client.commands = new Collection();
 
 //ここまで準備
 
-//コマンド更新
-
-
-const loadCommands = require("./command-regist.js");
-loadCommands();
-console.log("コマンド更新完了");
 
 
 
-//ここからclient.on
-
-client.on("messageCreate", (message) => {
-  if (message.content === "hello.") {
-    message.channel.send(`hello! ${message.author}`);
-  }
-});
+//ここからコマンド読み込み
 
 
+const foldersPath = path.join(process.cwd(), "commands");
+const commandFiles = fs
+  .readdirSync(foldersPath)
+  .filter((file) => file.endsWith(".js")); 
 
 
-const categoryFoldersPath = path.join(process.cwd(), "commands");
-const commandFolders = fs.readdirSync(categoryFoldersPath);
-
-for (const folder of commandFolders) {
-  const commandsPath = path.join(categoryFoldersPath, folder);
-  const commandFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith(".js"));
-  
   for (const file of commandFiles) {
-    const filePath = path.join(commandsPath, file);
+    const filePath = path.join(foldersPath, file);
     import(filePath).then((module) => {
       client.commands.set(module.data.name, module);
     });
   }
-}
-
-
-const categoryFoldersPath = path.join(process.cwd(), "commands");
-const commandFolders = fs
-  .readdirSync(categoryFoldersPath)
-  .filter((file) => file.endsWith(".js")); 
-
-module.exports = async () => {
-  for (const file of commandFiles) {
-    const filePath = path.join(foldersPath, file);
-    const module = require(filePath);
-    commands.push(module.data);
-  }
-
 
 
 client.on("interactionCreate", async (interaction) => {
@@ -99,6 +69,21 @@ client.on("interactionCreate", async (interaction) => {
       content: "コマンドの実行中にエラーが発生しました。",
       ephemeral: true,
     });
+  }
+});
+
+//ここまでコマンド読み込み
+
+//コマンド更新
+const loadCommands = require("./command-regist.js");
+loadCommands();
+console.log("コマンド更新完了");
+
+//ここからclient.on
+
+client.on("messageCreate", (message) => {
+  if (message.content === "hello.") {
+    message.channel.send(`hello! ${message.author}`);
   }
 });
 

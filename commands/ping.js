@@ -4,7 +4,7 @@ const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('ping')
-    .setDescription('Ping!'),
+    .setDescription('Pingsend!'),
   async execute(interaction) {
     await interaction.reply('Pong!');
   },
