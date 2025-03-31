@@ -73,25 +73,62 @@ module.exports = {
           {//ALL
 await interaction.send(`\`\`\`
 |CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|DIGITAL ROCK|
+|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}};|
 |>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
-|>|~Composer|>|>|Supa7onyz|~Illust|人間蛋|
-|>|~BPM|>|>|125|>|&attachref(./Awaken_In_Ruins_jacket.webp,nolink,250x250);|
+|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}};|~Illust|${mainRows[rowIndex - 1]._rawData[4]}};|
+|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}};|>|&attachref(,,250x250);|
 |>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
-|>|~Level|&color(#40cafd){''1''};|&color(#ff6b6c){''6''};|&color(#e988ff){''10''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''1.0''};|&color(#ff6b6c){''6.0''};|&color(#e988ff){''10.5''};|>|~|
-|>|~Notes|&color(#40cafd){''279''};|&color(#ff6b6c){''362''};|&color(#e988ff){''592''};|>|~|
-|~Chart&br;Designer|BGCOLOR(silver):&color(white){''[ALL]''};|>|>|AxEradaS|>|~|
-|>|~Length|>|>|2:16|>|~|
+|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}};''};|>|~|
+|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}};''};|>|~|
+|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}};''};|>|~|
+|~Chart&br;Designer|BGCOLOR(silver):&color(white){''[ALL]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}};|>|~|
+|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}};|>|~|
 |>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|ver.1.0(2022/12/8)|>|~|
+|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}};|>|~|
 |>|~解禁方法|>|>|${SAMPLE}|>|~|
 \`\`\``);
           }else{
+await interaction.send(`\`\`\`
+|CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
+|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}};|
+|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
+|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}};|~Illust|${mainRows[rowIndex - 1]._rawData[4]}};|
+|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}};|>|&attachref(,,250x250);|
+|>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
+|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}};''};|>|~|
+|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}};''};|>|~|
+|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}};''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}};''};|>|~|
+|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}};|>|~|
+|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|${mainRows[rowIndex - 1]._rawData[13]}};|>|~|
+|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|${mainRows[rowIndex - 1]._rawData[17]}};|>|~|
+|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}};|>|~|
+|>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
+|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}};|>|~|
+|>|~解禁方法|>|>|${SAMPLE}|>|~|
+\`\`\``);
             
           }//各表示
       } else {//CTC送信
-
+await interaction.send(`\`\`\`
+|CENTER:60|CENTER:40|CENTER:52.5|CENTER:52.5|CENTER:52.5|CENTER:52.5|CENTER:100|CENTER:|c
+|>|~Genre|>|>|>|>|>|RAPID HARDCORE|
+|>|>|>|>|>|>|>|LEFT:~&size(20){零號車輛};|
+|>|~Composer|>|>|>|seatrus|~Illust|2Al4wU4|
+|>|~BPM|>|>|>|240|>|&attachref(./%3F%3F%3F%3F_jacket (2).webp,nolink,250x250);|
+|>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|BGCOLOR(silver):&color(white){''[CTC]''};|>|~|
+|>|~Level|&color(#40cafd){''4''};|&color(#ff6b6c){''11''};|&color(#e988ff){''15''};|&color(silver){''暴''};|>|~|
+|>|~Level|&color(#40cafd){''4.0''};|&color(#ff6b6c){''11.0''};|&color(#e988ff){''15.1''};|&color(silver){''-''};|>|~|
+|>|~Notes|&color(#40cafd){''788''};|&color(#ff6b6c){''1179''};|&color(#e988ff){''1496''};|&color(silver){''2024''};|>|~|
+|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|>|再瞬【無】|>|~|
+|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|>|再瞬【散】|>|~|
+|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|>|再瞬【零】|>|~|
+|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|>|&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;【混沌】((AXERA))|>|~|
+|>|~Length|>|>|>|2:21|>|~|
+|>|~Song Pack|>|>|>|[[Chapter2:&color(#1A92BB){ナイトホーク};>アルバム順#NIGHTHAWK]]|>|~|
+|>|~UpdateVersion|>|>|>|ver.1.0(2022/12/8)|>|~|
+|>|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|ver.2.3.41(2024/04/01)|>|~|
+|>|~解禁方法|>|>|>|>|>|Chapter2の探索レベルが3に到達/データ粒子&color(darkorange){15000};と交換|
+\`\`\``);
       }
 
 
