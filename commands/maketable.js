@@ -119,9 +119,9 @@ await interaction.reply(`\`\`\`
 |>|~Composer|>|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
 |>|~BPM|>|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
 |>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|BGCOLOR(silver):&color(white){''[CTC]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}};''|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[18]}''};|>|~|
+|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[18]}''};|>|~|
 |>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|&color(silver){''-''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}};''|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[19]}''};|>|~|
+|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[19]}''};|>|~|
 |~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
 |~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[13]}|>|~|
 |~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[17]}|>|~|
@@ -129,7 +129,6 @@ await interaction.reply(`\`\`\`
 |>|~Length|>|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
 |>|~Song Pack|>|>|>|[[${SONGPACK}]]|>|~|
 |>|~UpdateVersion|>|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
-|>|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
 |>|~解禁方法|>|>|>|>|>|${SAMPLE}|
 \`\`\``);
       }
