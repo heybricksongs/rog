@@ -8,8 +8,8 @@ const doc = new GoogleSpreadsheet(
 
 module.exports = {
   data: new SlashCommandBuilder()
-    .setName("make")
-    .setDescription("表を作成")
+    .setName("makeallsongs")
+    .setDescription("全曲表を作成")
     .addStringOption(option => option
       .setName('number')
       .setDescription('出力させたい曲の行番号を指定')
@@ -71,66 +71,11 @@ module.exports = {
         if ( ( mainRows[rowIndex - 1]._rawData[9] == mainRows[rowIndex - 1]._rawData[13] ) && ( mainRows[rowIndex - 1]._rawData[13] == mainRows[rowIndex - 1]._rawData[17] ) )
         // S列が空白。通常送信
           {//ALL
-            console.log("ALL作成開始");
 await interaction.reply(`\`\`\`
-|CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}|
-|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
-|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
-|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
-|>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|>|~|
-|~Chart&br;Designer|BGCOLOR(silver):&color(white){''[ALL]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
-|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
-|>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
-|>|~解禁方法|>|>|${SAMPLE}|>|~|
+|[[${mainRows[rowIndex - 1]._rawData[0]}]]|${mainRows[rowIndex - 1]._rawData[1]}|${mainRows[rowIndex - 1]._rawData[2]}|${mainRows[rowIndex - 1]._rawData[3]}|${mainRows[rowIndex - 1]._rawData[4]}|${mainRows[rowIndex - 1]._rawData[5]}|${mainRows[rowIndex - 1]._rawData[7]}|${mainRows[rowIndex - 1]._rawData[8]}|${mainRows[rowIndex - 1]._rawData[9]}|${mainRows[rowIndex - 1]._rawData[11]}|${mainRows[rowIndex - 1]._rawData[12]}|${mainRows[rowIndex - 1]._rawData[13]}|${mainRows[rowIndex - 1]._rawData[15]}|${mainRows[rowIndex - 1]._rawData[16]}|${mainRows[rowIndex - 1]._rawData[17]}|[[${SONGPACK}]]|${mainRows[rowIndex - 1]._rawData[22]}|${mainRows[rowIndex - 1]._rawData[23]}|
 \`\`\``);
-          }else{
-            console.log("各作成開始");
-await interaction.reply(`\`\`\`
-|CENTER:60|CENTER:40|CENTER:70|CENTER:70|CENTER:70|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}|
-|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
-|>|~Composer|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
-|>|~BPM|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
-|>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|>|~|
-|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
-|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|${mainRows[rowIndex - 1]._rawData[13]}|>|~|
-|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|${mainRows[rowIndex - 1]._rawData[17]}|>|~|
-|>|~Length|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
-|>|~Song Pack|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
-|>|~解禁方法|>|>|${SAMPLE}|>|~|
-\`\`\``);
-            
-          }//各表示
-      } else {//CTC送信
-        console.log("CTC作成開始");
-await interaction.reply(`\`\`\`
-|CENTER:60|CENTER:40|CENTER:52.5|CENTER:52.5|CENTER:52.5|CENTER:52.5|CENTER:100|CENTER:|c
-|>|~Genre|>|>|>|>|>|${mainRows[rowIndex - 1]._rawData[2]}|
-|>|>|>|>|>|>|>|LEFT:~&size(20){${mainRows[rowIndex - 1]._rawData[0]}};|
-|>|~Composer|>|>|>|${mainRows[rowIndex - 1]._rawData[1]}|~Illust|${mainRows[rowIndex - 1]._rawData[4]}|
-|>|~BPM|>|>|>|${mainRows[rowIndex - 1]._rawData[3]}|>|&attachref(,,250x250);|
-|>|~Difficulty|BGCOLOR(#40cafd):&color(white){''[DET]''};|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|BGCOLOR(#e988ff):&color(white){''[MSV]''};|BGCOLOR(silver):&color(white){''[CTC]''};|>|~|
-|>|~Level|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[6]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[10]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[14]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[18]}''};|>|~|
-|>|~Chart Constant|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[7]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[11]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[15]}''};|&color(silver){''-''};|>|~|
-|>|~Notes|&color(#40cafd){''${mainRows[rowIndex - 1]._rawData[8]}''};|&color(#ff6b6c){''${mainRows[rowIndex - 1]._rawData[12]}''};|&color(#e988ff){''${mainRows[rowIndex - 1]._rawData[16]}''};|&color(silver){''${mainRows[rowIndex - 1]._rawData[19]}''};|>|~|
-|~Chart&br;Designer|BGCOLOR(#40cafd):&color(white){''[DET]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[9]}|>|~|
-|~|BGCOLOR(#ff6b6c):&color(white){''[IVD]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[13]}|>|~|
-|~|BGCOLOR(#e988ff):&color(white){''[MSV]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[17]}|>|~|
-|~|BGCOLOR(silver):&color(white){''[CTC]''};|>|>|>|${mainRows[rowIndex - 1]._rawData[20]}|>|~|
-|>|~Length|>|>|>|${mainRows[rowIndex - 1]._rawData[5]}|>|~|
-|>|~Song Pack|>|>|>|[[${SONGPACK}]]|>|~|
-|>|~UpdateVersion|>|>|>|${mainRows[rowIndex - 1]._rawData[22]}|>|~|
-|>|~解禁方法|>|>|>|>|>|${SAMPLE}|
-\`\`\``);
+          }
+
       }
 
 
